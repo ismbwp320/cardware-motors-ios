@@ -1,0 +1,8 @@
+{
+  "platformName": "iOS",
+  "appium:automationName": "XCUITest",
+  "appium:deviceName": "iPhone 16e",
+  "appium:platformVersion": "18.6",
+  "appium:app": "/Users/ismail/Library/Developer/Xcode/DerivedData/NativeApp-bqlbsodpwbexgvbqydzigvebjpfw/Build/Products/Debug-iphonesimulator/NativeApp.app",
+  "appium:noReset": true
+}
