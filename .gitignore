@@ -35,6 +35,10 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
+# Recordings
+test_recordings/
+
+
 # BUCK
 buck-out/
 \.buckd/

@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "wdio run ./wdio.conf.js",
-    "ios-test": "wdio run ./wdio.conf.js --spec ./test/specs/test.js"
+    "ios-test": "wdio run ./wdio.conf.js --spec ./test/specs/initial_flow.test.js --spec ./test/specs/login.test.js --spec ./test/specs/hubs_flow.test.js  --spec ./test/specs/test.js",
+    "test:all": "npx wdio run wdio.conf.js",
+    "test:smoke": "npx wdio run wdio.conf.js --mochaOpts.grep='@Smoke'",
+    "test:regression": "npx wdio run wdio.conf.js --mochaOpts.grep='@Regression'"
   },
   "keywords": [],
   "author": "",

@@ -1,21 +1,30 @@
 import fs from 'fs';
 
 const BUILD_PATH = '/Users/ismail/Library/Developer/Xcode/DerivedData/NativeApp-bgzbhshdahedkkfhmjsiqrrbypqr/Build/Products/Debug-iphonesimulator/NativeApp.app';
-const VIDEO_DIR = '/Users/ismail/Catalyst_XL/LMA_test_recordings';
+const VIDEO_DIR = '/Users/ismail/Catalyst_XL/lma-mobile-automation/test_recordings';
 
 
 export const config = {
   runner: 'local',
   maxInstances: 1,
 
-  specs: ['./test/specs/test.js'],
+  // specs: ['./test/specs/test.js'],
+  // specs: ['./test/specs/**/*.test.js'],
+  //   specs: [
+  //   // './test/specs/initial_flow.test.js',
+  //   './test/specs/login.test.js',
+  //   './test/specs/hubs_flow.test.js',
+  //   './test/specs/finance_flow.test.js',
+  //   './test/specs/test.js'
+  // ],
+  specs: ['./test/specs/full_suite.js'],
   exclude: [],
 
   capabilities: [{
     platformName: 'iOS',
     'appium:deviceName': 'iPhone 16e',
     'appium:platformVersion': '18.6',
-    'appium:automationName': 'XCUITest',  
+    'appium:automationName': 'XCUITest',
     'appium:app': BUILD_PATH,
     'appium:noReset': true,
     'appium:fullReset': false,
@@ -32,9 +41,15 @@ export const config = {
   framework: 'mocha',
   reporters: ['spec'],
 
+  //
+  // 🧠 Tag filtering setup
+  //
+
   mochaOpts: {
     ui: 'bdd',
-    timeout: 180000
+    timeout: 180000,
+    grep: process.env.GREP || '', // <-- This line enables tag-based filtering
+    invert: process.env.INVERT_GREP === 'true' // Optional: exclude tags if needed
   },
 
   hostname: '127.0.0.1',
