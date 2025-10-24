@@ -2,16 +2,21 @@
 import { SELECTORS } from '../../constants/constants.js';
 import { waitForElementToDisappear, clickVisibleElementandCheck, checkIfLoggedIn, logoutUser } from '../../helpers/helper.js';
 
+
 /**
- * Utility logger for consistent step-level messages.
- * Adds structured and colored console logs.
+ * 🧪 Test Suite: iOS App Launch & Pre-Login Flow
+ * ------------------------------------------------
+ * ✅ Purpose:
+ * Verifies that the iOS app:
+ *  - Launches successfully
+ *  - Handles splash/loading screens properly
+ *  - Check basic pre-login navigation
  *
- * Example:
- *   logStep('Waiting for splash screen to disappear');
+ *  🏷️ Tags: @tags @Smoke @Regression
  */
-function logStep(message) {
-  console.log(`🪜 Step: ${message}`);
-}
+
+
+
 
 describe('App Launch & Pre-Login Flow Verification', () => {
   before(async () => {
@@ -19,9 +24,11 @@ describe('App Launch & Pre-Login Flow Verification', () => {
   });
 
   /**
-   * @Smoke
-   * Verify that the splash screen disappears after app launch.
+   * @Smoke 
+   * @testID APP-001
+   * @description Verify that the splash screen disappears after app launch.
    */
+  
   it('should wait for the splash screen to disappear @Smoke', async () => {
 
     await waitForElementToDisappear(
@@ -32,10 +39,12 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   });
 
-  /**
-   * @Smoke
-   * Verify that the loading content screen disappears after initial app setup.
+ /**
+   * @Smoke 
+   * @testID APP-002
+   * @description Verify that the loading content screen disappears after initial app setup.
    */
+
   it('should wait for the "Loading Content" screen to disappear @Smoke', async () => {
 
     await waitForElementToDisappear(
@@ -46,9 +55,10 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   });
 
-  /**
-   * @Smoke
-   * Verify that the "Loading Channel Data" screen disappears.
+ /**
+   * @Smoke 
+   * @testID APP-003
+   * @description Verify that the "Loading Channel Data" screen disappears.
    */
   it('should wait for the "Loading Channel Data" screen to disappear @Smoke', async () => {
 
@@ -60,12 +70,13 @@ describe('App Launch & Pre-Login Flow Verification', () => {
     
   });
 
-  /**
-   * @Regression
-   * Verify that if the user is already logged in, they are logged out first.
+ /**
+   * @Regression 
+   * @testID APP-004
+   * @description Verify that if the user is already logged in, they are logged out first.
    */
+  
   it('should log out the user if already logged in @Regression', async () => {
-    logStep('Checking if user is already logged in');
     await driver.pause(3000);
 
     const isLoggedIn = await checkIfLoggedIn();
@@ -74,7 +85,6 @@ describe('App Launch & Pre-Login Flow Verification', () => {
       console.log('🔹 User is logged in. Logging out...');
       await logoutUser();
 
-      logStep('Waiting for app to return to pre-login state');
       await waitForElementToDisappear(
         SELECTORS.SPLASH_SCREEN,
         10000,
@@ -99,7 +109,8 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   /**
    * @Smoke
-   * Verify sidebar opens when clicking the Menu icon.
+   * @testID APP-005
+   * @description Verify sidebar opens when clicking the Menu icon.
    */
   it('should open the sidebar by clicking on the "Menu" icon @Smoke', async () => {
     
@@ -112,7 +123,8 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   /**
    * @Smoke
-   * Verify user can navigate to the Login screen from sidebar.
+   * @testID APP-006
+   * @description Verify user can navigate to the Login screen from sidebar.
    */
   it('should navigate to the Login screen by clicking on the "Login" link @Smoke', async () => {
 
@@ -124,7 +136,8 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   /**
    * @Regression
-   * Verify user can navigate to Forgot Password screen.
+   * @testID APP-007
+   * @description Verify user can navigate to Forgot Password screen.
    */
   it('should navigate to the Forgot Password screen by clicking on the "Forgot Password" link @Regression', async () => {
 
@@ -137,7 +150,8 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   /**
    * @Regression
-   * Verify user can navigate back to the Sign In screen.
+   * @testID APP-008
+   * @description Verify user can navigate back to the Sign In screen.
    */
   it('should navigate back to the Sign In screen by clicking on the "Sign In" link @Regression', async () => {
     
@@ -150,7 +164,8 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   /**
    * @Regression
-   * Verify user can close the Sign In screen and return to home.
+   * @testID APP-009
+   * @description Verify user can close the Sign In screen and return to home.
    */
   it('should close the Sign In screen by clicking on the "Close" icon @Regression', async () => {
     await clickVisibleElementandCheck(
@@ -161,7 +176,8 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   /**
    * @Regression
-   * Verify sidebar can be reopened from home screen.
+   * @testID APP-010
+   * @description Verify sidebar can be reopened from home screen.
    */
   it('should reopen the sidebar by clicking on the "Menu" icon @Regression', async () => {
    
@@ -174,8 +190,10 @@ describe('App Launch & Pre-Login Flow Verification', () => {
 
   /**
    * @Regression
-   * Verify user can navigate to home via the Get Started button.
+   * @testID APP-011
+   * @description Verify user can navigate to home via the Get Started button.
    */
+  
   it('should navigate to the Home screen by clicking on the "Get Started" button @Regression', async () => {
     
     await clickVisibleElementandCheck(

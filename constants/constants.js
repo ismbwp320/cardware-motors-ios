@@ -28,12 +28,21 @@ export const SELECTORS = {
   EXPENSE_NAME: '//XCUIElementTypeTextField[@value="Expense Name"]',
   EXPENSE_NAME_LABEL: '//XCUIElementTypeStaticText[@name="Expense Name"]',
   EXPENSE_DATE_LABEL: '//XCUIElementTypeStaticText[@name="Expense Date"]',
+  EXPENSE_DATE_MODAL: 'XCUIElementTypePickerWheel',
+  Date_CONFIRM_BUTTON: '~Confirm',
+  Date_CANCEL_BUTTON: '~Cancel',
   OPEN_EXPENSE_DESC_MODAL: `-ios class chain:**/XCUIElementTypeOther[\`name == ""\`]`,
   EXPENSE_DESCRIPTION: `-ios class chain:**/XCUIElementTypeTextView[\`name == "Enter expense description..."\`]`,
   EXPENSE_DESCRIPTION_INFO: '~Please provide a detailed description of the expense.',
   SAVE_EXPENSE_BUTTON: `-ios class chain:**/XCUIElementTypeOther[\`name == "Save"\`]`,
   CHOOSE_CATEGORY: '~Choose Category ',
   EXPENSE_CATEGORY: '//XCUIElementTypeOther[contains(@name, "Auto shows")]',
+  BACK_BUTTON: '~Back',
+  SAVE_DRAFT_BUTTON: '~Save Draft',
+  DRAFTS_TAB: '~Drafts',
+  RIMB_DRAFT_CARD: '-ios predicate string:type == "XCUIElementTypeOther" AND name CONTAINS "Reimbursement"',
+  DIR_DRAFT_CARD: '-ios predicate string:name CONTAINS "Direct Pay"',
+  SAVE_AS_DRAFT_BUTTON: '~Save as draft',
   NEXT_BUTTON: '~Next',
   INVOICE_NUMBER: '//XCUIElementTypeTextField[@value="Enter invoice number"]',
   TOTAL_EXPENSE_AMOUNT: '//XCUIElementTypeTextField[@value="Amount"]',
@@ -57,6 +66,9 @@ export const SELECTORS = {
   PROFILE_TAB: '~Profile',
   LOGOUT_BUTTON: '~profile-logout-button',
   BACK_MENU_BUTTON: '//XCUIElementTypeButton[@name="" or @label=""]',
+  NOTIFICATIONS_TAB: '-ios predicate string:name == "Notifications" AND type == "XCUIElementTypeOther"',
+  SYSTEM_ALERT: '-ios predicate string:name CONTAINS "System alert"',
+  CONNECT_TAB: '~Connect',
 };
 
  
@@ -65,12 +77,23 @@ export const SELECTORS = {
 export const CONSTANTS = {
   LOGIN_EMAIL: 'justin@catalystxl.com',
   LOGIN_PASSWORD: 'Vacation2025!!',
-  EXPENSE_NAME: 'Test Expense Name',
-  EXPENSE_DESCRIPTION: 'Test Expense Description',
-  INVOICE_NUMBER: '143',
-  TOTAL_EXPENSE_AMOUNT: '52',
-  SUBMITTER_NAME: 'Automation QA',
-  PAYEE_NAME: 'Test Payee Name',
-  SPONS_DESCRIPTION: 'Test Sponsorship Description',
-  SPONS_AMOUNT: '75',
+  EXPENSE_NAME: 'Expense Name test',
+  EXPENSE_DESCRIPTION: 'Expense Description test',
+  INVOICE_NUMBER: 'INV-1004',
+  TOTAL_EXPENSE_AMOUNT: '34',
+  SUBMITTER_NAME: 'Automation SQA',
+  PAYEE_NAME: 'Payee test',
+  SPONS_DESCRIPTION: 'Sponsorship test',
+  SPONS_AMOUNT: '8',
   };
+
+
+// function getTodayDate() {
+//   const date = new Date();
+//   const month = String(date.getMonth() + 1).padStart(2, '0');
+//   const day = String(date.getDate()).padStart(2, '0');
+//   const year = date.getFullYear();
+//   return `${month}-${day}-${year}`;
+// }
+
+// const today = getTodayDate();

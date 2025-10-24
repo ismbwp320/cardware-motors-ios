@@ -47,13 +47,11 @@ describe('💳 Direct Pay Flow in Payment Options', () => {
     it('should fill in expense details and proceed to the next step @Smoke', async () => {
         await clickVisibleElementandCheck(
             SELECTORS.SELECT_DEALERSHIP_ADDRESS,
-            1000,
             'Dealership Address'
         );
 
         await clickVisibleElementandCheck(
             SELECTORS.SELECT_SHOWROOM_ADDRESS,
-            1000,
             'Showroom Address'
         );
 
@@ -125,6 +123,22 @@ describe('💳 Direct Pay Flow in Payment Options', () => {
             'Sponsorship Amount Label'
         );
 
+         await clickVisibleElementandCheck(
+                    `-ios predicate string:type == "XCUIElementTypeOther" AND name == "${today}"`,
+                    'Expense Date'
+                );
+        
+        const wheels = await $$(SELECTORS.EXPENSE_DATE_MODAL);
+        
+        await wheels[0].setValue("16");     // Day
+        await wheels[1].setValue("April"); // Month
+        await wheels[2].setValue("2020");    // Year
+
+        await clickVisibleElementandCheck(
+            SELECTORS.Date_CONFIRM_BUTTON,
+            'Date Confirm Button'
+                );
+
         // --- Setup scroll parameters ---
         const { width, height } = await driver.getWindowRect();
         const startX = width / 2;
@@ -151,29 +165,157 @@ describe('💳 Direct Pay Flow in Payment Options', () => {
                 await driver.pause(pauseMs);
             }
         };
-        // --- Smooth scroll up until "Next Button" visible ---
-        let nextButton;
+        // --- Smooth scroll up until "Save as Draft Button" visible ---
+        let saveAsDraftBtn;
         for (let i = 0; i < 4; i++) {
             try {
-                nextButton = await $(SELECTORS.NEXT_BUTTON);
-                if (await nextButton.isDisplayed()) {
-                    await nextButton.click();
+                saveAsDraftBtn = await $(SELECTORS.SAVE_AS_DRAFT_BUTTON);
+                if (await saveAsDraftBtn.isDisplayed()) {
+                    await saveAsDraftBtn.click();
                     break;
                 }
             } catch {
-                console.log('⚠️ "Next Button" not found, continuing to scroll down...');
+                console.log('⚠️ "Save as Draft Button" not found, continuing to scroll down...');
             }
 
             await smoothScroll('down', 1, 300);
         }
 
-        if (!nextButton || !(await nextButton.isDisplayed())) {
-            console.log('⚠️ "Next Button" not found after scrolling down.');
+        if (!saveAsDraftBtn || !(await saveAsDraftBtn.isDisplayed())) {
+            console.log('⚠️ "Save as Draft Button" not found after scrolling down.');
             return;
         }
 
         await driver.pause(1000);
     });
+
+     /**
+      * @Smoke
+      * @testID RBM-006
+      * @description ✅ Navigate to "Drafts" tab to open Draft.
+      */
+    it('should open Draft when click on "Drafts" tab @Smoke', async () => {
+        await driver.pause(6000);
+
+        await clickVisibleElementandCheck(
+            SELECTORS.DRAFTS_TAB,
+            'Drafts Tab'
+        );
+
+        //   // --- Setup scroll parameters ---
+        // const { width, height } = await driver.getWindowRect();
+        // const startX = width / 2;
+        // const startY = height * 0.75; // slightly above bottom
+        // const endY = height * 0.25;   // slightly below top
+
+        // const smoothScroll = async (direction = 'down', repeat = 1, pauseMs = 300) => {
+        //     for (let i = 0; i < repeat; i++) {
+        //         const moveStart = direction === 'down' ? startY : endY;
+        //         const moveEnd = direction === 'down' ? endY : startY;
+        //         await driver.performActions([
+        //             {
+        //                 type: 'pointer',
+        //                 id: `finger-${direction}-${i}`,
+        //                 parameters: { pointerType: 'touch' },
+        //                 actions: [
+        //                     { type: 'pointerMove', duration: 0, x: startX, y: moveStart },
+        //                     { type: 'pointerDown', button: 0 },
+        //                     { type: 'pointerMove', duration: 1800, x: startX, y: moveEnd }, // slower = smoother
+        //                     { type: 'pointerUp', button: 0 },
+        //                 ],
+        //             },
+        //         ]);
+        //         await driver.pause(pauseMs);
+        //     }
+        // };
+
+        // // --- Step 1: Smooth scroll all the way down ---
+        // let prevSource = '';
+        // for (let i = 0; i < 1; i++) {
+        //     await smoothScroll('down', 1, 300);
+        //     const currentSource = await driver.getPageSource();
+        //     if (currentSource === prevSource) {
+        //         break;
+        //     }
+        //     prevSource = currentSource;
+        // }
+        
+        await driver.pause(3000);
+        // const card = await $(`-ios predicate string:name CONTAINS "Direct Pay"`);
+        // await swipeLeft(card);
+        // const card = await $(`-ios predicate string:name CONTAINS "Direct Pay"`);
+
+        // await card.touchAction([
+        // { action: 'press', x: 250, y: 10 },
+        // { action: 'moveTo', x: -200, y: 10 },
+        // 'release'
+        // ]);
+
+        await clickVisibleElementandCheck(
+            SELECTORS.DIR_DRAFT_CARD,
+            'Direct Pay Drafts Card'
+        );
+       const directPayCard = await $('-ios predicate string:name CONTAINS "Direct Pay"');
+        await directPayCard.click();
+    });
+
+
+     /**
+      * @Smoke
+      * @testID RBM-007
+      * @description ✅ Clicking Next Button to go to the third step.
+      */
+    it('should navigate to third step, when clicking Next Button @Smoke', async () => {
+        await clickVisibleElementandCheck(
+            SELECTORS.NEXT_BUTTON,
+            'Next Button'
+        );
+
+        // --- Setup scroll parameters ---
+        const { width, height } = await driver.getWindowRect();
+        const startX = width / 2;
+        const startY = height * 0.75; // slightly above bottom
+        const endY = height * 0.25;   // slightly below top
+
+        const smoothScroll = async (direction = 'down', repeat = 1, pauseMs = 300) => {
+            for (let i = 0; i < repeat; i++) {
+                const moveStart = direction === 'down' ? startY : endY;
+                const moveEnd = direction === 'down' ? endY : startY;
+                await driver.performActions([
+                    {
+                        type: 'pointer',
+                        id: `finger-${direction}-${i}`,
+                        parameters: { pointerType: 'touch' },
+                        actions: [
+                            { type: 'pointerMove', duration: 0, x: startX, y: moveStart },
+                            { type: 'pointerDown', button: 0 },
+                            { type: 'pointerMove', duration: 1800, x: startX, y: moveEnd }, // slower = smoother
+                            { type: 'pointerUp', button: 0 },
+                        ],
+                    },
+                ]);
+                await driver.pause(pauseMs);
+            }
+        };
+
+        // --- Step 1: Smooth scroll all the way down ---
+        let prevSource = '';
+        for (let i = 0; i < 2; i++) {
+            await smoothScroll('down', 1, 300);
+            const currentSource = await driver.getPageSource();
+            if (currentSource === prevSource) {
+                break;
+            }
+            prevSource = currentSource;
+        }
+        await driver.pause(2000);
+         await clickVisibleElementandCheck(
+            SELECTORS.NEXT_BUTTON,
+            'Next Button'
+        );
+    });
+
+
 
     /**
        * @Smoke 
@@ -233,17 +375,54 @@ describe('💳 Direct Pay Flow in Payment Options', () => {
 
 
     /**
-     * @Smoke
-     * @testID DIRECTPAY_005
-     * @description Ensures the user is navigated back to the dashboard after submission.
-     */
-    it('should navigate back to the Dashboard screen after successful submission @Smoke', async () => {
-        await driver.pause(1000);
+      * @Smoke
+      * @testID DIRECTPAY_005
+      * @description ✅ Click on back button to go back and "Save Draft".
+      */
+    it('should go back to Save Draft @Smoke', async () => {
         await clickVisibleElementandCheck(
-            SELECTORS.GO_TO_DASHBOARD_BUTTON,
-            'Go To Dashboard Button'
+            SELECTORS.BACK_BUTTON,
+            'Back Button'
+        );
+        
+        await clickVisibleElementandCheck(
+            SELECTORS.BACK_BUTTON,
+            'Back Button'
+        );
+        
+        await clickVisibleElementandCheck(
+            SELECTORS.BACK_BUTTON,
+            'Back Button'
+        );
+        await driver.pause(2000);
+
+        await clickVisibleElementandCheck(  
+            SELECTORS.SAVE_DRAFT_BUTTON,
+            'Save Draft Button'
+        );
+
+         await driver.pause(2000);
+
+         await clickVisibleElementandCheck(
+            SELECTORS.BACK_BUTTON,
+            'Back Button'
         );
     });
+
+
+
+    // /**
+    //  * @Smoke
+    //  * @testID DIRECTPAY_005
+    //  * @description Ensures the user is navigated back to the dashboard after submission.
+    //  */
+    // it('should navigate back to the Dashboard screen after successful submission @Smoke', async () => {
+    //     await driver.pause(1000);
+    //     await clickVisibleElementandCheck(
+    //         SELECTORS.GO_TO_DASHBOARD_BUTTON,
+    //         'Go To Dashboard Button'
+    //     );
+    // });
 
 
 
@@ -254,6 +433,25 @@ describe('💳 Direct Pay Flow in Payment Options', () => {
 });
 
 
+
+/* ---------------------------------------------------------------------
+ * Utility Functions
+ * --------------------------------------------------------------------- */
+
+
+/**
+ * Performs a tap gesture at a specific position on an element.
+ */
+
+ function getTodayDate() {
+  const date = new Date();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const year = date.getFullYear();
+  return `${month}-${day}-${year}`;
+}
+
+const today = getTodayDate();
 
 async function tapElement(element, { position = 'center', offsetX = 0, offsetY = 0 } = {}) {
     const { x, y } = await element.getLocation();
@@ -320,3 +518,24 @@ async function tapElement(element, { position = 'center', offsetX = 0, offsetY =
 }
 
 
+/**
+ * Swipe element to the left
+ * @param {WebdriverIO.Element} element
+ */
+// export async function swipeLeft(element) {
+//   const rect = await element.getRect();
+
+//   await driver.performActions([
+//     {
+//       type: 'pointer',
+//       id: 'finger1',
+//       parameters: { pointerType: 'touch' },
+//       actions: [
+//         { type: 'pointerMove', duration: 0, x: rect.x + rect.width - 5, y: rect.y + rect.height / 2 },
+//         { type: 'pointerDown', button: 0 },
+//         { type: 'pointerMove', duration: 500, x: rect.x + 10, y: rect.y + rect.height / 2 },
+//         { type: 'pointerUp', button: 0 }
+//       ]
+//     }
+//   ]);
+// }

@@ -15,9 +15,7 @@ import {
  *  - Handles splash/loading screens properly
  *  - Allows valid user login
  *
- * 🧱 Category Breakdown:
- *  - @Smoke: Basic sanity checks (app launch, splash screen)
- *  - @Regression: Full login and data-loading validation
+ * 🏷️ Tags: @tags @Smoke @Regression
  */
 
 describe('iOS App Launch & User Login Flow', () => {
@@ -27,8 +25,9 @@ describe('iOS App Launch & User Login Flow', () => {
 
  
   /**
-   * @Regression
-   * Verify sidebar opens when clicking the Menu icon.
+   * @Regression 
+   * @testID LOGIN_001
+   * @description Verify sidebar opens when clicking the Menu icon.
    */
   it('should open the sidebar by clicking on the "Menu" icon @Regression', async () => {
     
@@ -41,7 +40,8 @@ describe('iOS App Launch & User Login Flow', () => {
 
   /**
    * @Regression
-   * Verify user can navigate to the Login screen from sidebar.
+   * @testID LOGIN_002
+   * @description Verify user can navigate to the Login screen from sidebar.
    */
   it('should navigate to the Login screen by clicking on the "Login" link @Regression', async () => {
 
@@ -54,8 +54,8 @@ describe('iOS App Launch & User Login Flow', () => {
  
   /**
    * @Smoke
-   * @TestID: APP-LOGIN-001
-   * ✅ Validates that a user can log in using valid credentials.
+   * @testID LOGIN_003
+   * @description Verify user can log in using valid credentials.
    */
   it('should log in the user by entering valid email and password @Smoke', async () => {
     // Wait for the login screen to be ready
@@ -90,8 +90,8 @@ describe('iOS App Launch & User Login Flow', () => {
 
   /**
    * @Smoke
-   * @TestID: APP-SPLASH-002
-   * ✅ Ensures the splash screen disappears after launch.
+   * @testID LOGIN_004
+   * @description ✅ Ensures the splash screen disappears after launch.
    */
   it('should wait until the splash screen disappears after launch @Smoke', async () => {
     await waitForElementToDisappear(
@@ -103,8 +103,8 @@ describe('iOS App Launch & User Login Flow', () => {
 
   /**
    * @Smoke
-   * @TestID: APP-LOADING-003
-   * ✅ Verifies that "Loading Content" disappears after initialization.
+   * @testID LOGIN_005
+   * @description ✅ Verifies that "Loading Content" disappears after initialization.
    */
   it('should wait until the "Loading Content" message disappears @Smoke', async () => {
     await waitForElementToDisappear(
@@ -116,8 +116,8 @@ describe('iOS App Launch & User Login Flow', () => {
 
   /**
    * @Smoke
-   * @TestID: APP-CHANNEL-004
-   * ✅ Verifies that "Loading Channel Data" screen disappears properly.
+   * @testID LOGIN_006
+   * @description ✅ Verifies that "Loading Channel Data" screen disappears properly.
    */
   it('should wait until the "Loading Channel Data" screen disappears @Smoke', async () => {
     await waitForElementToDisappear(

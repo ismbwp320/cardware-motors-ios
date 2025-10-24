@@ -7,9 +7,6 @@ import {
 /**
  * 🧪 Test Suite: Hubs Tab Navigation & Interaction Flow
  * -----------------------------------------------------
- * @Smoke
- * @Regression
- *
  * ✅ Purpose:
  * Verifies user interaction flow within the **Hubs tab**, including:
  *  - Sidebar opening
@@ -17,9 +14,7 @@ import {
  *  - Splash and loading state handling
  *  - Smooth scroll performance
  *
- * 🧱 Category Breakdown:
- *  - @Smoke: Core UI navigation checks
- *  - @Regression: Deeper validations like data loading and scroll behavior
+ * 🏷️ Tags: @tags @Smoke @Regression
  */
 
 describe('Hubs Tab Navigation & Interaction Flow', () => {
@@ -30,8 +25,8 @@ describe('Hubs Tab Navigation & Interaction Flow', () => {
  
   /**
    * @Smoke
-   * @TestID: HUBS-001
-   * ✅ Ensures the sidebar opens successfully via the menu icon.
+   * @testID HUBS-001
+   * @description ✅ Ensures the sidebar opens successfully via the menu icon.
    */
   it('should open the sidebar when the Menu icon is tapped @Smoke', async () => {
     await clickVisibleElementandCheck(
@@ -40,10 +35,10 @@ describe('Hubs Tab Navigation & Interaction Flow', () => {
     );
   });
 
-  /**
+  /** 
    * @Smoke
-   * @TestID: HUBS-002
-   * ✅ Validates that tapping the Hubs tab navigates to the My Hubs screen.
+   * @testID HUBS-002
+   * @description ✅ Validates that tapping the Hubs tab navigates to the My Hubs screen.
    */
   it('should navigate to the My Hubs screen when the Hubs tab is tapped @Smoke', async () => { 
       await clickVisibleElementandCheck(
@@ -56,8 +51,8 @@ describe('Hubs Tab Navigation & Interaction Flow', () => {
   /**
    * @Smoke
    * @Regression
-   * @TestID: HUBS-003
-   * ✅ Verifies that the "Hub Dev" screen opens when the Hub Dev element is selected.
+   * @testID HUBS-003
+   * @description ✅ Verifies that the "Hub Dev" screen opens when the Hub Dev element is selected.
    */
   it('should open the Hub Dev screen when the Hub Dev element is selected @Smoke', async () => {
     await clickVisibleElementandCheck(
@@ -68,8 +63,8 @@ describe('Hubs Tab Navigation & Interaction Flow', () => {
 
    /**
    * @Smoke
-   * @TestID: HUBS-004
-   * ✅ Confirms that the splash screen disappears after launch.
+   * @testID HUBS-004
+   * @description ✅ Confirms that the splash screen disappears after launch.
    */
   it('should wait until the splash screen disappears @Smoke', async () => {
     await waitForElementToDisappear(
@@ -81,8 +76,8 @@ describe('Hubs Tab Navigation & Interaction Flow', () => {
 
    /**
    * @Smoke
-   * @TestID: HUBS-005
-   * ✅ Ensures that "Loading Content" disappears after initialization.
+   * @testID HUBS-005
+   * @description ✅ Ensures that "Loading Content" disappears after initialization.
    */
   it('should wait until the "Loading Content" message disappears @Smoke', async () => {
     await waitForElementToDisappear(
@@ -95,8 +90,8 @@ describe('Hubs Tab Navigation & Interaction Flow', () => {
 
   /**
    * @Smoke
-   * @TestID: HUBS-006
-   * ✅ Verifies that "Loading Channel Data" disappears properly.
+   * @testID HUBS-006
+   * @description ✅ Verifies that "Loading Channel Data" disappears properly.
    */
   it('should wait until the "Loading Channel Data" message disappears @Smoke', async () => {
     await waitForElementToDisappear(
@@ -109,8 +104,8 @@ describe('Hubs Tab Navigation & Interaction Flow', () => {
   /**
    * @Regression
    * @Performance
-   * @TestID: HUBS-007
-   * ✅ Verifies smooth scrolling throughout the Hub Dev screen.
+   * @testID HUBS-007
+   * @description ✅ Verifies smooth scrolling throughout the Hub Dev screen.
    */
   it('should scroll smoothly through the Hub Dev screen until the end @Regression @Performance', async () => {
     console.log('📜 Scrolling smoothly through the Hub Dev screen...');
