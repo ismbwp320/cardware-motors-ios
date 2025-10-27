@@ -37,7 +37,9 @@ yarn-error.log
 
 # Recordings
 test_recordings/
-
+playwright-report/
+.DS_Store
+test-results/
 
 # BUCK
 buck-out/
