@@ -87,6 +87,60 @@ export const CONSTANTS = {
   SPONS_AMOUNT: '8',
   };
 
+export const WEB_SELECTORS = {
+  PAGE_URL: 'http://localhost:8080/channel/7daac2ea-bf8e-46b9-b7cc-96550cffbd90?is_modal_presentation=false&name=Get%20Started&group_name=Welcome&from=drawer&key=channel_7daac2ea-bf8e-46b9-b7cc-96550cffbd90',
+  MENU_ICON: 'menu-icon',
+  LOGIN_LINK: 'login-link',
+  LOGIN_EMAIL_INPUT: 'Email Address',
+  LOGIN_PASSWORD_INPUT: 'Password',
+  LOGIN_SUBMIT_BUTTON: 'Sign in',
+  HUB_DEV: '720 Hub Dev',
+  FINANCE_TAB: 'Finance',
+  CHEVY_GM_DEALERSHIP:'Chevy-GM',
+  ADD_PAYMENT_ICON:'add-expense-btn',
+  SELECT_REIMBURSEMENT_OPTION: 'reimbursement-option',
+  SELECT_DEALERSHIP_ADDRESS: 'Select Dealership Address',
+  SELECT_DEALERSHIP_ADDRESS_YOGI: 'Yogi',
+  EXPENSE_NAME:'Expense Name',
+  EXPENSE_DESCRIPTION:'Enter expense description...',
+  CHOOSE_CATEGORY: 'Choose Category',
+  SELECT_CATEGORY: 'Clinics',
+  NEXT_BUTTON: 'next-btn',
+  INVOICE_NUMBER:'Enter invoice number',
+  TOTAL_EXPENSE_AMOUNT: 'amount-input',
+  EXCEPTION_TYPE: 'Select Exception Type',
+  EXCEPTION_TYPE_OPTION:'Dealer is Payee',
+  SAVE_AS_DRAFT_BTN:'save-draft-btn',
+  DRAFTS_TAB: 'Drafts',
+  DRAFT_CARD: 'draft-card',
+  SUBMITTER_NAME: 'Enter Submitter Name',
+  TAP_KEY:'Tap to sign',
+  SIGN_HERE:'canvas',
+  SAVE_BUTTON: 'Confirm',
+  SUBMIT_EXPENSE_REQUEST_BUTTON:'submit-btn',
+  GO_TO_DASHBOARD_BUTTON:'dashboard-btn',
+  DIRECT_PAY_OPTION: 'direct-pay-option',
+  PAYEE_NAME: 'Enter name of payee',
+  SPONS_DESCRIPTION_INPUT:'Enter description of sponsorship',
+  BACK_MENU_ICON: 'back-menu-icon',
+  PROFILE_TAB: 'Profile',
+  LOGOUT_BUTTON: 'profile-logout-button'
+}
+
+
+export const WEB_CONSTANTS = {
+  LOGIN_EMAIL: 'justin@catalystxl.com',
+  LOGIN_PASSWORD: 'Vacation2025!!',
+  EXPENSE_NAME: 'Expense Name test',
+  EXPENSE_DESCRIPTION: 'Expense Description test',
+  INVOICE_NUMBER: 'INV-1004',
+  TOTAL_EXPENSE_AMOUNT: '34',
+  SUBMITTER_NAME: 'Automation SQA',
+  PAYEE_NAME: 'Payee test',
+  SPONS_DESCRIPTION: 'Sponsorship test',
+  SPONS_AMOUNT: '8',
+  };
+
 
 // function getTodayDate() {
 //   const date = new Date();

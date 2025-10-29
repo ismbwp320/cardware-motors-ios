@@ -10,7 +10,16 @@ export default defineConfig({
     actionTimeout: 120000, // 120 seconds per action
     navigationTimeout: 100000, // 100 seconds for page loads
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    // ✅ Enable video recording
+    video: {
+      mode: 'on', // can also be 'retain-on-failure' or 'off'
+      size: { width: 1280, height: 720 },
+    },
+    contextOptions: {
+      recordVideo: {
+        dir: 'test-results/videos',
+      },
+    },
   },
   projects: [
     {
