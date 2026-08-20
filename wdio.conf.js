@@ -1,7 +1,8 @@
 import fs from 'fs';
 
-const BUILD_PATH = '/Users/ismail/Library/Developer/Xcode/DerivedData/NativeApp-bgzbhshdahedkkfhmjsiqrrbypqr/Build/Products/Debug-iphonesimulator/NativeApp.app';
-const VIDEO_DIR = '/Users/ismail/Catalyst_XL/lma-mobile-automation/test_recordings';
+// const BUILD_PATH = '/Users/ismail/Library/Developer/Xcode/DerivedData/NativeApp-bgzbhshdahedkkfhmjsiqrrbypqr/Build/Products/Debug-iphonesimulator/NativeApp.app';
+const BUILD_PATH = '/Users/ismail/Library/Developer/Xcode/DerivedData/Motors-chdwzfsnyrncuydzjvqicclshhit/Build/Products/Debug-iphonesimulator/Motors.app';
+const VIDEO_DIR = '/Users/ismail/Catalyst_XL/cardware-motors-ios/test-results/videos';
 
 
 export const config = {

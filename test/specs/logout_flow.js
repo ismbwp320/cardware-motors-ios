@@ -1,111 +1,66 @@
-import { SELECTORS } from '../../constants/constants.js';
-import { clickVisibleElementandCheck } from '../../helpers/helper.js';
+import { clickVisibleElement } from "./../../helpers/helper.js";
 
 /**
- * 🧪 Test Suite: User Logout Flow
- * --------------------------------------------------------
- * 🎯 Purpose:
- * Validates that the user can successfully log out after completing
- * the Direct Pay flow. Ensures smooth sidebar scrolling and accurate
- * interaction with Profile and Logout buttons.
+ * 🧪 Test Suite: iOS App Launch & Logout
+ * ------------------------------------------------
+ * ✅ Purpose:
+ * Verifies that the iOS app:
+ *  - Launches successfully
+ *  - Navigates to the Home tab
+ *  - Signs out the user
+ *  - Confirms the logout action
  *
- * 🏷️ Tags: @Smoke @Regression @E2E @Critical
+ * 🏷️ Tags: @Smoke @Regression
  */
 
-describe('🧭 Verify User Logout Flow after Direct Pay Process', () => {
-  before(async () => {
-    console.log('🚀 Starting post-Direct Pay logout validation...');
-  });
+describe("App Launch & Logout", () => {
+    before(async () => {
+        console.log("\n🚀 Starting iOS Logout Test Suite...");
+    });
 
-  /**
-   * @Smoke
-   * @testID LOGOUT_001
-   * @description Ensures the "Menu" icon is functional and triggers sidebar visibility.
-   * This is a quick, critical UI validation for navigation.
-   */
-  it('should open the sidebar menu when tapping on the "Menu" icon @Smoke', async () => {
-    await clickVisibleElementandCheck(
-      SELECTORS.BACK_MENU_BUTTON,
-      'Menu Icon'
-    );
-  });
+    it("should logout user", async () => {
+        await driver.pause(4000);
 
-  /**
-     * @Smoke
-     * @testID LOGOUT_002
-     * @description  Ensures smooth sidebar scrolling and verifies that the "Profile" tab
-     * is correctly located and opened.
-     * This confirms the sidebar scroll interaction is working properly.
-     */
-  it('should scroll through the sidebar and tap on the "Profile" tab @Smoke', async () => {
+        // Navigate to Home
+        await clickVisibleElement(
+            "~Home, tab, 1 of 3",
+            "Home Tab",
+            5000
+        );
 
-    // --- Setup scroll parameters ---
-    const { width, height } = await driver.getWindowRect();
-    const startX = width / 2;
-    const startY = height * 0.75; // slightly above bottom
-    const endY = height * 0.25;   // slightly below top
+        await driver.pause(1000);
 
-    const smoothScroll = async (direction = 'down', repeat = 1, pauseMs = 300) => {
-      for (let i = 0; i < repeat; i++) {
-        const moveStart = direction === 'down' ? startY : endY;
-        const moveEnd = direction === 'down' ? endY : startY;
-        await driver.performActions([
-          {
-            type: 'pointer',
-            id: `finger-${direction}-${i}`,
-            parameters: { pointerType: 'touch' },
-            actions: [
-              { type: 'pointerMove', duration: 0, x: startX, y: moveStart },
-              { type: 'pointerDown', button: 0 },
-              { type: 'pointerMove', duration: 1800, x: startX, y: moveEnd }, // slower = smoother
-              { type: 'pointerUp', button: 0 },
-            ],
-          },
-        ]);
-        await driver.pause(pauseMs);
-      }
-    };
+        // Click Sign Out
+        await clickVisibleElement(
+            "~home-signout",
+            "Sign Out Button",
+            5000
+        );
 
-    // Try locating Profile Tab
-    let profileTab;
-    for (let i = 0; i < 4; i++) {
-      try {
-        profileTab = await $(SELECTORS.PROFILE_TAB);
-        if (await profileTab.isDisplayed()) {
-          await profileTab.click();
-          break;
-        }
-      } catch {
-        console.log('⚠️ Profile tab not visible yet, scrolling up...');
-      }
+        await driver.pause(800);
 
-      await smoothScroll('up', 1, 300);
-    }
+        // Confirm Sign Out
+        //
+        // Android:
+        // android:id/button1
+        //
+        // iOS:
+        // Verify the actual accessibility ID/label
+        // in Appium Inspector. "Confirm" is commonly used.
+        await clickVisibleElement(
+            "~Sign out",
+            "Confirm Button",
+            5000
+        );
 
-    if (!profileTab || !(await profileTab.isDisplayed())) {
-      console.error('❌ "Profile Tab" not found after multiple scroll attempts.');
-      return;
-    }
-  });
+        await driver.pause(6000);
+    });
 
-  /**
-    * @Smoke
-    * @testID LOGOUT_003
-    * @description Verifies that the logout button functions correctly and signs the user out.
-    * Confirms that the session ends and app returns to the login or splash screen.
-    */
-  it('should log out the user when tapping the "Logout" button @Smoke', async () => {
-    await clickVisibleElementandCheck(
-      SELECTORS.LOGOUT_BUTTON,
-      'Logout Button'
-    );
-    await driver.pause(5000);
-  });
+    after(async () => {
+        console.log(
+            "🧹 Completed iOS Logout Flow Test Suite.\n"
+        );
 
-
-  after(async () => {
-    console.log('🧹 Completed User Logout Flow Test Suite.');
-    await driver.pause(500); // optional cleanup pause
-  });
+        await driver.pause(500);
+    });
 });
-

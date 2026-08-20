@@ -35,11 +35,12 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
-# Recordings
+# Recordings & reports
 test_recordings/
 playwright-report/
 .DS_Store
 test-results/
+reports/
 
 # BUCK
 buck-out/

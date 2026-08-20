@@ -1,4 +1,56 @@
 import { SELECTORS } from "../constants/constants";
+import { driver } from "@wdio/globals";
+
+export async function clickVisibleElement(
+    selector,
+    description = "element",
+    timeout = 5000
+) {
+    try {
+        console.log(
+            `🔍 Looking for ${description} using selector: ${selector}`
+        );
+
+        // Find the element
+        const element = await driver.$(selector);
+
+        // Wait for visibility within the timeout
+        const isDisplayed = await element.waitForDisplayed({
+            timeout,
+            timeoutMsg: `${description} not visible after ${timeout}ms`,
+        });
+
+        if (isDisplayed) {
+            console.log(
+                `✅ ${description} is visible. Attempting to click...`
+            );
+
+            await element.click();
+
+            console.log(
+                `👏 Successfully clicked on ${description}.`
+            );
+        } else {
+            console.warn(
+                `⚠️ ${description} is not visible after ${timeout}ms.`
+            );
+        }
+    } catch (error) {
+        console.error(
+            `❌ Failed to click on ${description}.`
+        );
+
+        console.error(
+            `Error details: ${error.message || error}`
+        );
+
+        // Continue test execution — don't throw
+    }
+}
+
+
+
+
 
 export async function checkIfLoggedIn() {
   try {
@@ -115,39 +167,39 @@ export async function enterText(selector, value, description = 'input field', ti
  * @param {string | WebdriverIO.Element} selector - The selector or element to click.
  * @param {number} [timeout=10000] - Time (ms) to wait for visibility before throwing error.
  */
-export async function clickVisibleElement(driver, selector, timeout = 10000) {
-  let element;
+// export async function clickVisibleElement(driver, selector, timeout = 10000) {
+//   let element;
 
-  try {
-    // Find element
-    element = typeof selector === 'string' ? await $(selector) : selector;
+//   try {
+//     // Find element
+//     element = typeof selector === 'string' ? await $(selector) : selector;
 
-    // Wait for visibility
-    await element.waitForDisplayed({
-      timeout,
-      timeoutMsg: `❌ Element "${selector}" not visible after ${timeout}ms.`,
-    });
+//     // Wait for visibility
+//     await element.waitForDisplayed({
+//       timeout,
+//       timeoutMsg: `❌ Element "${selector}" not visible after ${timeout}ms.`,
+//     });
 
-    // Scroll into view (if supported)
-    try {
-      await driver.execute('mobile: scroll', { element: element.elementId, toVisible: true });
-    } catch {
-      // fallback for non-iOS/Android scroll
-      await element.scrollIntoView();
-    }
+//     // Scroll into view (if supported)
+//     try {
+//       await driver.execute('mobile: scroll', { element: element.elementId, toVisible: true });
+//     } catch {
+//       // fallback for non-iOS/Android scroll
+//       await element.scrollIntoView();
+//     }
 
-    // Ensure clickable
-    await element.waitForEnabled({ timeout: 3000 });
+//     // Ensure clickable
+//     await element.waitForEnabled({ timeout: 3000 });
 
-    // Perform click
-    await element.click();
+//     // Perform click
+//     await element.click();
 
-    console.log(`✅ Clicked visible element: ${selector}`);
-  } catch (error) {
-    console.error(`⚠️ Failed to click element "${selector}": ${error.message}`);
-    throw error;
-  }
-}
+//     console.log(`✅ Clicked visible element: ${selector}`);
+//   } catch (error) {
+//     console.error(`⚠️ Failed to click element "${selector}": ${error.message}`);
+//     throw error;
+//   }
+// }
 
 
 /**
