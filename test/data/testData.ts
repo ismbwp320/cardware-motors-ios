@@ -26,3 +26,9 @@ export function getCredentials(): Credentials {
     password: required('TEST_PASSWORD'),
   };
 }
+
+/**
+ * A VIN with a known open safety recall, used by the Recalls lookup flow. This is
+ * public reference data (not a secret), so it lives in code rather than `.env`.
+ */
+export const RECALL_TEST_VIN = '5GAEVBKW6MJ206087';

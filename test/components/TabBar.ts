@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals';
+import { $, expect } from '@wdio/globals';
 import { BasePage } from '../pages/BasePage';
 import { selectors } from '../constants/selectors';
 
@@ -31,6 +31,19 @@ class TabBar extends BasePage {
 
   async openAiSearch(): Promise<void> {
     await this.tap(this.aiSearchTab, 'AI Search tab');
+  }
+
+  /** Assert the bottom tab bar shows its three tabs. */
+  async verifyDisplayed(): Promise<void> {
+    await expect(this.homeTab).toBeDisplayed({
+      message: 'The "Home" tab should be visible in the bottom tab bar.',
+    });
+    await expect(this.inventoryTab).toBeDisplayed({
+      message: 'The "Inventory" tab should be visible in the bottom tab bar.',
+    });
+    await expect(this.aiSearchTab).toBeDisplayed({
+      message: 'The "AI Search" tab should be visible in the bottom tab bar.',
+    });
   }
 }
 

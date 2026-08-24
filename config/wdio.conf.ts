@@ -88,6 +88,6 @@ export const config: WebdriverIO.Config = {
     if (result.passed) return;
     const screenshot = await browser.takeScreenshot();
     saveArtifact('screenshots', `${test.parent}__${test.title}.png`, screenshot);
-    allureReporter.addAttachment('Screenshot on failure', Buffer.from(screenshot, 'base64'), 'image/png');
+    await allureReporter.addAttachment('Screenshot on failure', Buffer.from(screenshot, 'base64'), 'image/png');
   },
 };

@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals';
+import { $, expect } from '@wdio/globals';
 import { BasePage } from './BasePage';
 import { selectors } from '../constants/selectors';
 import { TIMEOUTS } from '../constants/timeouts';
@@ -25,6 +25,24 @@ class LoginPage extends BasePage {
 
   private get loginButton() {
     return $(selectors.login.submitButton);
+  }
+
+  /** Non-throwing check that the Login screen is currently showing. */
+  async isDisplayed(options?: { timeout?: number }): Promise<boolean> {
+    return this.isVisible(this.heading, options?.timeout);
+  }
+
+  /**
+   * Assert the Login screen is displayed via its heading and email input. Used to
+   * confirm a successful sign-out (the app returns to Login).
+   */
+  async verifyLoaded(): Promise<void> {
+    await expect(this.heading).toBeDisplayed({
+      message: 'The Login screen heading should be visible.',
+    });
+    await expect(this.usernameInput).toBeDisplayed({
+      message: 'The Login screen should show the email input.',
+    });
   }
 
   /**

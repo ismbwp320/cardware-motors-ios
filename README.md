@@ -15,16 +15,32 @@ cardware-motors-ios/
 ├── test/
 │   ├── specs/                    # Tests — read like business flows, no implementation detail
 │   │   ├── auth/login.spec.ts
-│   │   └── home/navigate-to-inventory.spec.ts
+│   │   ├── auth/logout.spec.ts
+│   │   ├── home/home.spec.ts
+│   │   ├── home/navigate-to-inventory.spec.ts
+│   │   ├── inventory/inventory.spec.ts
+│   │   ├── inventory/compare.spec.ts
+│   │   ├── notifications/notifications.spec.ts
+│   │   ├── recalls/recalls.spec.ts
+│   │   ├── vehicle/vehicle-details.spec.ts
+│   │   └── ai-search/ai-search.spec.ts
 │   │
 │   ├── pages/                    # Page Object Model
 │   │   ├── BasePage.ts           # shared, element-based actions (tap/type/wait)
 │   │   ├── LoginPage.ts
 │   │   ├── HomePage.ts
-│   │   └── InventoryPage.ts
+│   │   ├── InventoryPage.ts
+│   │   ├── ComparePage.ts
+│   │   ├── NotificationsPage.ts
+│   │   ├── RecallsPage.ts
+│   │   ├── VehicleDetailsPage.ts
+│   │   └── AiSearchPage.ts
 │   │
 │   ├── components/               # Reusable cross-screen UI
 │   │   └── TabBar.ts             # bottom tab navigation
+│   │
+│   ├── flows/                    # Cross-page user journeys (orchestrate pages)
+│   │   └── authFlow.ts           # ensureLoggedIn — idempotent login
 │   │
 │   ├── helpers/                  # Only utilities WDIO doesn't already provide well
 │   │   ├── types.ts              # shared `El` type
@@ -124,6 +140,14 @@ Runs only `test/specs/auth/login.spec.ts`. On failure a screenshot is saved to `
 | `npm test` | Run the full suite (`config/wdio.conf.ts`). |
 | `npm run test:ios` | Same as `npm test`, explicit iOS entry point. |
 | `npm run test:login` | Run only the login spec. |
+| `npm run test:logout` | Run only the logout spec. |
+| `npm run test:home` | Run only the Home screen spec. |
+| `npm run test:inventory` | Run only the Inventory browse/search/filter spec. |
+| `npm run test:compare` | Run only the vehicle comparison spec. |
+| `npm run test:ai-search` | Run only the AI Search flow spec. |
+| `npm run test:notifications` | Run only the Notifications flow spec. |
+| `npm run test:recalls` | Run only the Recalls (VIN lookup) flow spec. |
+| `npm run test:vehicle` | Run only the Vehicle Details flow spec. |
 | `npm run test:device` | Run the suite against a real device (`TARGET=device`). |
 | `npm run typecheck` | Type-check with `tsc` (tsx doesn't type-check at runtime). |
 | `npm run lint` / `lint:fix` | ESLint (catches un-awaited WDIO calls via `no-floating-promises`). |
@@ -156,7 +180,7 @@ npx wdio run config/wdio.conf.ts --spec ./test/specs/home/navigate-to-inventory.
    ```
 Appium boots the simulator automatically.
 
-> **Tip:** for a guaranteed login screen, set `NO_RESET=false` so app state is cleared between runs.
+> **Tip:** login is idempotent — with `NO_RESET=true` a session persists, so the suite lands on Home and skips re-logging-in. For a run that always exercises the login form from scratch, set `NO_RESET=false` so app state is cleared between runs.
 
 ---
 
@@ -192,6 +216,7 @@ Everything else — page objects, selectors, specs — is identical across Simul
 
 - **Tests describe intent only.** A spec should read as a flow (`login → verify`). No selectors, no waits, no `$` in specs.
 - **One page object per screen**, one **component** per reusable cross-screen widget. They extend `BasePage` for `tap`/`type`/`waitForVisible`.
+- **Multi-screen journeys go in `flows/`**, not in page objects — e.g. `ensureLoggedIn` coordinates Login + Home. This is also what keeps login **idempotent**: it skips logging in when a `noReset` session is already signed in.
 - **Selectors go in `constants/selectors.ts`** — never inline, never duplicated. Prefer accessibility IDs.
 - **Assertions live in page objects** (`verify…` methods) with meaningful messages, using WDIO's auto-waiting matchers (`toBeDisplayed`).
 - **Credentials/test data come from `.env`** via `getCredentials()` — nothing sensitive in code.
@@ -203,22 +228,19 @@ Everything else — page objects, selectors, specs — is identical across Simul
 
 ## 8. Example: adding a second test without duplicating code
 
-Implemented in [`test/specs/home/navigate-to-inventory.spec.ts`](test/specs/home/navigate-to-inventory.spec.ts). It reuses the existing `LoginPage`/`HomePage` and adds only the new pieces:
+Implemented in [`test/specs/home/navigate-to-inventory.spec.ts`](test/specs/home/navigate-to-inventory.spec.ts). It reuses the existing `ensureLoggedIn` flow and adds only the new pieces:
 
 ```ts
-import loginPage from '../../pages/LoginPage';
-import homePage from '../../pages/HomePage';
 import inventoryPage from '../../pages/InventoryPage';   // NEW page object
 import tabBar from '../../components/TabBar';             // NEW shared component
+import { ensureLoggedIn } from '../../flows/authFlow';    // reused login flow
 import { getCredentials } from '../../data/testData';
 
-describe('Inventory', () => {
+describe('Inventory navigation (smoke)', () => {
   const { username, password } = getCredentials();
 
   before(async () => {
-    await loginPage.open();
-    await loginPage.login(username, password);            // reused, not re-written
-    await homePage.waitUntilLoaded();
+    await ensureLoggedIn(username, password);             // reused — and won't re-login if already signed in
   });
 
   it('navigates from Home to the Inventory tab', async () => {
@@ -241,4 +263,4 @@ No existing file’s behaviour changed. That’s the scaling model for the whole
 `autoAcceptAlerts: true` auto-taps the **default** button on every iOS system alert, which is convenient for permission prompts but will also accept a "Save Password?" keychain prompt. Leave it `false` (default) and handle specific alerts explicitly if you need the non-default choice; set it `true` for hands-free smoke runs where accepting is fine.
 
 ### Legacy files
-The previous JavaScript suite (`wdio.conf.js`, `helpers/`, `constants/`, `test/specs/*.js`) is superseded by this framework and excluded from linting. It can be removed once the TypeScript suite covers the needed flows.
+The previous JavaScript suite (`wdio.conf.js`, `helpers/`, `constants/`, `test/specs/*.js`) is superseded by this framework and excluded from linting. The Home (`home_flow.js`), Inventory (`inventory_flow.js`), AI Search (`ai_search_flow.js`), and Logout (`logout_flow.js`) flows have already been migrated to the TypeScript suite — see [`test/specs/home/home.spec.ts`](test/specs/home/home.spec.ts), [`test/specs/inventory/`](test/specs/inventory), [`test/specs/ai-search/ai-search.spec.ts`](test/specs/ai-search/ai-search.spec.ts), and [`test/specs/auth/logout.spec.ts`](test/specs/auth/logout.spec.ts) — and removed, along with the now-orphaned `full_suite.js` aggregator that only existed to import them. The only remaining legacy `.js` spec is `login.js`, whose flow is already covered by [`test/specs/auth/login.spec.ts`](test/specs/auth/login.spec.ts).

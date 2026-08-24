@@ -33,8 +33,20 @@ export abstract class BasePage {
     await waitUntilHidden(element, name, timeout);
   }
 
-  /** Non-waiting visibility check (returns false instead of throwing). */
-  protected async isVisible(element: El): Promise<boolean> {
-    return element.isDisplayed().catch(() => false);
+  /**
+   * Non-throwing visibility check (returns false instead of throwing).
+   *
+   * Without `timeout` it's an instant check. With `timeout` it soft-waits up to
+   * that long for the element to appear — useful when polling for one of several
+   * possible screens (e.g. Login vs Home) after launch.
+   */
+  protected async isVisible(element: El, timeout?: number): Promise<boolean> {
+    if (timeout === undefined) {
+      return element.isDisplayed().catch(() => false);
+    }
+    return element
+      .waitForDisplayed({ timeout })
+      .then(() => true)
+      .catch(() => false);
   }
 }

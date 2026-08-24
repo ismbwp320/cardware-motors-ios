@@ -21,6 +21,14 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {
+    // Type-aware rules need TS project info, which only the `.ts` blocks below
+    // wire up. This flat config (and any legacy `.js`) isn't in the TS project,
+    // so disable type-checked rules for `.js` files to avoid a parser-services
+    // crash when ESLint lints itself.
+    files: ['**/*.js'],
+    ...tseslint.configs.disableTypeChecked,
+  },
+  {
     files: ['config/**/*.ts', 'test/**/*.ts'],
     languageOptions: {
       globals: { ...globals.node },
